@@ -23,3 +23,40 @@
 9. If the window shows `Google hasn’t verified this app`, select the `Advanced` menu and click Go to `<your script name> (unsafe)`. and continue to authorize the access.
 10. After that, the window will show the `Deployment ID`. 
 11. Copy it.
+
+# Verify and Test
+
+After importing your class, create a class instance and put all three credentials into your code.
+
+And don't forget to connect the internet network; otherwise, the code will not work.
+
+```python
+
+# Import Library 
+from ggsheet import MicroGoogleSheet
+from network import WLAN,STA_IF
+
+# Network Creadential 
+ssid = "Change_SSID"    
+password = "Change_Password"
+
+# Connect to Network
+sta_if = WLAN(STA_IF)
+sta_if.active(True)
+if not sta_if.isconnected():
+   print("Connecting to wifi: ", ssid)
+   sta_if.connect(ssid, password)
+   while not sta_if.isconnected():
+       pass
+print("Connection successful")
+
+# Google Sheet Credential 
+google_sheet_url = "https://docs.google.com/spreadsheets/d/xxxxxxxxx/edit#gid=0"
+google_sheet_name = "Sheet1"
+google_app_deployment_id = "xxxxxxxx"
+
+# Create Instance 
+ggsheet = MicroGoogleSheet(google_sheet_url,google_sheet_name)
+ggsheet.set_DeploymentID(google_app_deployment_id)
+
+```

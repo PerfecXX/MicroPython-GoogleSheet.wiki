@@ -76,6 +76,8 @@ ggsheet.set_SheetName("Sheet2")
 
 > Generate a Google Apps Script file for Google Sheet operations.
 
+> Call this method in case you can't find the `script.gs` file.
+
 ```python
 
 # Google Sheet Credential 
@@ -90,9 +92,11 @@ ggsheet.gen_scriptFile()
 
 # Update
 
-> The 
+> Update the Google Sheet cell, row, or column.
 
-* ## updateCell()
+> The update will overwrite the old data.
+
+## Update Cell
 
 `Python Code`
 

@@ -1,7 +1,7 @@
-# MicroPython GoogleSheet
+# Welcome
 
 Welcome to the MicroPython-GoogleSheet wiki!
 
-This Document will provide how to use MicroPython Google Sheet Library
+This Document will provide how to use MicroPython Google Sheet Library.
 
 

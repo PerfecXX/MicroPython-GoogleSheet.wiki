@@ -92,7 +92,7 @@ ggsheet.gen_scriptFile()
 
 > The 
 
-## updateCell()
+* ## updateCell()
 
 `Python Code`
 

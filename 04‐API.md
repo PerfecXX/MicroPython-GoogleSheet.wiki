@@ -161,67 +161,177 @@ ggsheet.updateColumn(1,[3,2,1,"Column 1 Updated!"])
 
 > Get the data from a specific cell
 
-** Parameters **
+**Parameters**
 
-* `row` (int): The column number to update.
-* `column` (int): A list of data values to update the column.
+* `row` (int): The row number to retrieve.
+* `column` (int): The column number to retrieve.
 
-** Returns **
+**Return**
 
-* cell_data (str): The content of the specified cell.
+* `cell_data` (str): The content of the specified cell.
 
 ## Get Row
 
-** getRow(`row`) **
+**getRow(`row`)**
 
-> Get all of the data from a specific row
+> Get the data from a specific row
 
-** Parameters **
+**Parameters**
 
-* `row` (int): The column number to update.
+* `row` (int): The row number to retrieve.
 
-
-** Returns **
-
+**Return**
 
 * `row_data` (list): The content of the specified row.
 
+## Get Column
 
-## getColumn()
+**getColumn(`column`)**
 
-`Python Code`
+> Get the data from a specific column
+
+**Parameters**
+
+* `column` (int): The column number to retrieve.
+
+**Return**
+
+* `column_data` (list): The content of the specified column.
+
+```python
+
+# Google Sheet Credential 
+google_sheet_url = "https://docs.google.com/spreadsheets/d/xxxxxxxxx/edit#gid=0"
+google_sheet_name = "Sheet1"
+google_app_deployment_id = "xxxxxxxx"
+
+# Create Instance 
+ggsheet = MicroGoogleSheet(google_sheet_url,google_sheet_name)
+ggsheet.set_DeploymentID(google_app_deployment_id)
+
+# Get the data from a specific cell
+print(ggsheet.getCell(1,1))
+
+# Get all of the data from a specific row 
+print(ggsheet.getRow(1))
+
+# Get all of the data from a specific column
+print(ggsheet.getColumn(1))
+```
 
 # Delete
 
-`Python Code`
+> Delete the data in a specific cell, row or column.
 
-## deleteCell()
+## Delete Cell
 
-`Python Code`
+**deleteCell(`row`,`column`)**
 
-## deleteRow()
+> Delete the data to a specific cell.
 
-`Python Code`
+**Parameters**
 
-## deleteColumn()
+* `row` (int): The row number of the cell.
+* `column` (int): The column number of the cell.
 
-`Python Code`
+## Delete Row
+
+**deleteRow(`row`)**
+
+> Delete the data in a specific row
+
+**Parameters**
+
+* `row` (int): The row number to delete.
+
+## Delete Column
+
+**deleteColumn(`column`)**
+
+> Delete the data to a specific column
+
+**Parameters**
+
+* `column` (int): The column number to delete.
+
+```python
+
+# Google Sheet Credential 
+google_sheet_url = "https://docs.google.com/spreadsheets/d/xxxxxxxxx/edit#gid=0"
+google_sheet_name = "Sheet1"
+google_app_deployment_id = "xxxxxxxx"
+
+# Create Instance 
+ggsheet = MicroGoogleSheet(google_sheet_url,google_sheet_name)
+ggsheet.set_DeploymentID(google_app_deployment_id)
+
+# Delete the data from a specific cell
+ggsheet.deleteCell(1,1)
+
+# Delete the data in a specific row (Row)
+ggsheet.deleteRow(1)
+
+
+```
 
 # Append
 
-`Python Code`
+> Append the data to a specific row or column.
 
-## appendCell()
+> If there is data for the specific target, the old data will be moved one row or column, and then new data will be appended.
 
-`Python Code`
+## Append Cell
 
-## appendRow()
+**appendCell(`row`,`column`,`data`)**
 
-`Python Code`
+> Append the data to a specific cell.
 
-## appendColumn()
+**Parameters**
 
-`Python Code`
+* `row` (int): The row number of the cell.
+* `column` (int): The column number of the cell.
+* `data` (string): The data to append in the cell.
+
+## Append Row
+
+**appendRow(`row`,`data`)**
+
+> Append the data in a specific row
+
+**Parameters**
+
+* `row` (int): The row number to append.
+* `data` (list): A list of data values to append the row.
+
+## Append Column
+
+**appendColumn(`column`,`data`)**
+
+> Append the data to a specific column
+
+**Parameters**
+
+* `column` (int): The column number to append.
+* `data` (list): A list of data values to append the column.
+
+```python
+
+# Google Sheet Credential 
+google_sheet_url = "https://docs.google.com/spreadsheets/d/xxxxxxxxx/edit#gid=0"
+google_sheet_name = "Sheet1"
+google_app_deployment_id = "xxxxxxxx"
+
+# Create Instance 
+ggsheet = MicroGoogleSheet(google_sheet_url,google_sheet_name)
+ggsheet.set_DeploymentID(google_app_deployment_id)
+
+# Append the data to a specific row (Row, Data List)
+ggsheet.appendRow(1,[1,2,3,"Row 1 Appended!"])
+
+# Append the data to a specific column (Column, Data List)
+ggsheet.appendColumn(1,[1,2,3,"Column 1 Appended!"])
+
+```
 
 
 

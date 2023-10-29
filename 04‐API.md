@@ -98,15 +98,58 @@ ggsheet.gen_scriptFile()
 
 ## Update Cell
 
-`Python Code`
+**updateCell(`row`,`column`,`data`)**
+
+> Update the data to a specific cell.
+
+**Parameters**
+
+* `row` (int): The row number of the cell.
+* `column` (int): The column number of the cell.
+* `data` (string): The data to set in the cell.
 
 ## updateRow()
 
-`Python Code`
+**updateRow(`row`,`data`)**
+
+> Update the data in a specific row
+
+**Parameters**
+
+* `row` (int): The row number to update.
+* `data` (list): A list of data values to update the row.
 
 ## updateColumn()
 
-`Python Code`
+**updateColumn(`column`,`data`)**
+
+> Update the data to a specific column
+
+**Parameters**
+
+* `column` (int): The column number to update.
+* `data` (list): A list of data values to update the column.
+
+```python
+
+# Google Sheet Credential 
+google_sheet_url = "https://docs.google.com/spreadsheets/d/xxxxxxxxx/edit#gid=0"
+google_sheet_name = "Sheet1"
+google_app_deployment_id = "xxxxxxxx"
+
+# Create Instance 
+ggsheet = MicroGoogleSheet(google_sheet_url,google_sheet_name)
+ggsheet.set_DeploymentID(google_app_deployment_id)
+
+# Update the data to a specific cell 
+ggsheet.updateCell(1,1,"Hello this is my first data")
+
+# Update the data in a specific row 
+ggsheet.updateRow(1,[3,2,1,"Row 1 Updated!"])
+
+# Update the data to a specific column 
+ggsheet.updateColumn(1,[3,2,1,"Column 1 Updated!"])
+```
 
 # Get
 

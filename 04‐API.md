@@ -108,7 +108,7 @@ ggsheet.gen_scriptFile()
 * `column` (int): The column number of the cell.
 * `data` (string): The data to set in the cell.
 
-## updateRow()
+## Update Row
 
 **updateRow(`row`,`data`)**
 
@@ -119,7 +119,7 @@ ggsheet.gen_scriptFile()
 * `row` (int): The row number to update.
 * `data` (list): A list of data values to update the row.
 
-## updateColumn()
+## Update Column
 
 **updateColumn(`column`,`data`)**
 
@@ -153,15 +153,39 @@ ggsheet.updateColumn(1,[3,2,1,"Column 1 Updated!"])
 
 # Get
 
-`Python Code`
+> Get the data from a specific Google Sheet cell, row, or column as a string or list.
 
-## getCell()
+## Get Cell
 
-`Python Code`
+**getCell(`row`,`column`)**
 
-## getRow()
+> Get the data from a specific cell
 
-`Python Code`
+** Parameters **
+
+* `row` (int): The column number to update.
+* `column` (int): A list of data values to update the column.
+
+** Returns **
+
+* cell_data (str): The content of the specified cell.
+
+## Get Row
+
+** getRow(`row`) **
+
+> Get all of the data from a specific row
+
+** Parameters **
+
+* `row` (int): The column number to update.
+
+
+** Returns **
+
+
+* `row_data` (list): The content of the specified row.
+
 
 ## getColumn()
 
